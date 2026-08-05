@@ -3,8 +3,8 @@
     "apps": [],
     "details": [
       {
-        "appID": "A8RJ357U9Y.com.attune.attune",
-        "paths": ["/i/*", "/invite*"]
+        "appID": "A8RJ357U9Y.com.barsopus.attune",
+        "paths": ["/i/*"]
       }
     ]
   }

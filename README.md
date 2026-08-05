@@ -48,7 +48,7 @@ curl -I https://invite.attune.barsopus.com/.well-known/assetlinks.json
 # same
 ```
 
-On-device Android verification: `adb shell pm get-app-links com.attune.attune`
+On-device Android verification: `adb shell pm get-app-links com.barsopus.attune`
 
 iOS caches the association file aggressively — reinstalling the app (not
 just relaunching) is sometimes needed to see changes take effect after
