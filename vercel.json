@@ -9,6 +9,10 @@
       "src": "/.well-known/assetlinks.json",
       "headers": { "Content-Type": "application/json" },
       "dest": "/.well-known/assetlinks.json"
+    },
+    {
+      "src": "/i/[^/]+",
+      "dest": "/i/index.html"
     }
   ]
 }
