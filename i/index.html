@@ -73,7 +73,9 @@
     var deepLink = 'attune://invite?code=' + encodeURIComponent(code);
     // The code in plain sight: the fallback when the link can't open the
     // invite (e.g. after an App Store install). textContent, never HTML.
-    document.getElementById('code').textContent = decodeURIComponent(code || '').toUpperCase();
+    var shown = code || '';
+    try { shown = decodeURIComponent(shown); } catch (e) { /* a malformed link shows as it is */ }
+    document.getElementById('code').textContent = shown.toUpperCase();
 
     // TODO: replace with real listing URLs once Attune is published.
     var APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
