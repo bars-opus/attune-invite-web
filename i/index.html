@@ -47,6 +47,11 @@
     }
     .btn-primary { background: #4F9F3A; color: #fff; }
     .btn-secondary { background: transparent; color: #4F9F3A; border: 1px solid #4F9F3A; }
+    .code-box { margin-top: 20px; padding-top: 20px; border-top: 1px solid #d2d2d7; }
+    .code-label { font-size: 13px; opacity: 0.7; margin-bottom: 6px; }
+    .code { font-size: 28px; font-weight: 700; letter-spacing: 4px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; -webkit-user-select: all; }
+    .code-hint { font-size: 13px; margin: 10px 0 0; }
+    @media (prefers-color-scheme: dark) { .code-box { border-top-color: #2A2A2A; } }
   </style>
 </head>
 <body>
@@ -55,12 +60,20 @@
     <p id="status">Opening the app…</p>
     <a id="store-link" class="btn btn-primary" href="#">Get Attune</a>
     <a id="open-link" class="btn btn-secondary" href="#">Already have the app? Open it</a>
+    <div class="code-box">
+      <div class="code-label">Your invite code</div>
+      <div id="code" class="code"></div>
+      <p class="code-hint">If the app doesn't open your invite, choose <b>In a relationship</b>, then <b>My partner already invited me</b>, and enter this code.</p>
+    </div>
   </div>
 
   <script>
     // Invite code comes from the path: /i/<code>
     var code = location.pathname.split('/').filter(Boolean).pop();
     var deepLink = 'attune://invite?code=' + encodeURIComponent(code);
+    // The code in plain sight: the fallback when the link can't open the
+    // invite (e.g. after an App Store install). textContent, never HTML.
+    document.getElementById('code').textContent = decodeURIComponent(code || '').toUpperCase();
 
     // TODO: replace with real listing URLs once Attune is published.
     var APP_STORE_URL = 'https://apps.apple.com/app/id0000000000';
